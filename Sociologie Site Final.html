@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Controverse : Le Rythme Scolaire</title>
+    
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+
+    <style>
+        /* --- CONFIGURATION GLOBALE --- */
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e67e22;
+            --text-color: #333;
+            --card-bg: rgba(255, 255, 255, 0.95);
+        }
+
+        body {
+            font-family: 'Lato', sans-serif;
+            line-height: 1.6;
+            color: var(--text-color);
+            margin: 0;
+            padding: 0;
+            background-color: #f4f4f4;
+        }
+
+        /* --- TYPOGRAPHIE --- */
+        h1, h2, h3 { font-family: 'Playfair Display', serif; }
+
+        h1 {
+            text-align: center;
+            color: white;
+            margin-bottom: 0;
+            font-size: 3.5rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            padding: 40px 20px;
+        }
+
+        h2 {
+            color: var(--primary-color);
+            border-bottom: 3px solid var(--accent-color);
+            display: inline-block;
+            padding-bottom: 5px;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        h3 {
+            color: var(--secondary-color);
+            font-weight: bold;
+            margin-top: 25px;
+            border-left: 4px solid var(--accent-color);
+            padding-left: 10px;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            background: var(--primary-color);
+            padding: 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: auto;
+            padding: 0 20px;
+            height: 60px;
+        }
+
+        .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.4rem;
+            font-weight: bold;
+            color: white;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            margin: 0;
+            padding: 0;
+        }
+        nav ul li { margin-left: 20px; }
+        nav ul li a {
+            color: rgba(255,255,255,0.9);
+            text-decoration: none;
+            text-transform: uppercase;
+            font-size: 0.8rem;
+            letter-spacing: 1px;
+            transition: color 0.3s, border-bottom 0.3s;
+            padding-bottom: 5px;
+        }
+        nav ul li a:hover {
+            color: var(--accent-color);
+            border-bottom: 2px solid var(--accent-color);
+        }
+
+        /* --- EFFET PARALLAXE & FONDS --- */
+        .parallax-section {
+            background-attachment: fixed;
+            background-position: center;
+            background-size: cover;
+            padding: 80px 0;
+            position: relative;
+        }
+
+        #hero-header {
+            background-image: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1503676260728-1c00da094a0b?q=80&w=2022&auto=format&fit=crop');
+            padding: 100px 0;
+        }
+        #section-presentation { background-image: url('https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?q=80&w=2070&auto=format&fit=crop'); }
+        #section-comparaison { background-image: url('https://images.unsplash.com/photo-1524661135-423995f22d0b?q=80&w=2074&auto=format&fit=crop'); } 
+        #section-frise { background-image: url('https://images.unsplash.com/photo-1501139083538-0139583c61df?q=80&w=2069&auto=format&fit=crop'); }
+        #section-acteurs { background-image: url('https://images.unsplash.com/photo-1577962917302-cd874c4e31d2?q=80&w=1932&auto=format&fit=crop'); }
+        #section-arguments { background-image: url('https://images.unsplash.com/photo-1589829085413-56de8ae18c73?q=80&w=2012&auto=format&fit=crop'); }
+        #section-biblio { background-image: url('https://images.unsplash.com/photo-1481627834876-b7833e8f5570?q=80&w=2128&auto=format&fit=crop'); }
+
+        .content-wrapper {
+            max-width: 1000px;
+            margin: auto;
+            background: var(--card-bg);
+            padding: 40px 50px;
+            border-radius: 4px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* --- GRILLES & CARTES --- */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+
+        .card {
+            background: white;
+            padding: 25px;
+            border-top: 4px solid var(--secondary-color);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: transform 0.2s;
+        }
+        .card:hover { transform: translateY(-5px); }
+        .card h3 { border-left: none; margin-top: 0; color: var(--primary-color); }
+        .card p { font-size: 0.95rem; }
+
+        /* --- TABLEAU --- */
+        .table-responsive { overflow-x: auto; }
+        .comparison-table {
+            width: 100%; border-collapse: collapse; margin-top: 20px; font-size: 0.95rem;
+        }
+        .comparison-table th, .comparison-table td { border: 1px solid #ddd; padding: 12px; text-align: left; }
+        .comparison-table th { background-color: var(--primary-color); color: white; font-family: 'Playfair Display', serif; }
+        .comparison-table tr:nth-child(even) { background-color: #f9f9f9; }
+
+        /* --- FRISE CHRONOLOGIQUE --- */
+        .timeline { position: relative; max-width: 900px; margin: 0 auto; }
+        .timeline::after {
+            content: ''; position: absolute; width: 4px; background-color: var(--primary-color);
+            top: 0; bottom: 0; left: 50%; margin-left: -2px;
+        }
+        .timeline-container { padding: 10px 40px; position: relative; width: 50%; box-sizing: border-box; }
+        .timeline-container::after {
+            content: ''; position: absolute; width: 20px; height: 20px; right: -12px;
+            background-color: white; border: 4px solid var(--accent-color); top: 20px; border-radius: 50%; z-index: 1;
+        }
+        .left { left: 0; }
+        .right { left: 50%; }
+        .left::after { right: -12px; } 
+        .right::after { left: -12px; }
+
+        .timeline-card {
+            padding: 20px; background-color: white; border-radius: 4px;
+            border-left: 4px solid var(--primary-color); box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+        .date-badge {
+            background: var(--primary-color); color: white; padding: 4px 12px; border-radius: 20px;
+            font-weight: bold; font-size: 0.8rem; text-transform: uppercase; display: inline-block; margin-bottom: 10px;
+        }
+
+        /* --- BLOCS ARGUMENTS --- */
+        .arg-pour { border-top-color: #27ae60; }
+        .arg-contre { border-top-color: #c0392b; }
+        .arg-pour h3 { color: #27ae60; border: none; margin-bottom: 20px; }
+        .arg-contre h3 { color: #c0392b; border: none; margin-bottom: 20px; }
+
+        .arg-container { display: flex; flex-direction: column; gap: 20px; }
+        .arg-block {
+            background: #fff; padding: 15px 20px; border-radius: 6px;
+            border-left: 5px solid #ccc; box-shadow: 0 2px 5px rgba(0,0,0,0.05);
+        }
+        .arg-block h4 { margin: 0 0 10px 0; font-size: 1.1rem; color: #333; display: flex; align-items: center; }
+        .icon { margin-right: 10px; font-size: 1.2rem; }
+        .arg-block ul { margin: 0; padding-left: 20px; font-size: 0.9rem; }
+        
+        .arg-pour .arg-block { border-left-color: #2ecc71; }
+        .arg-contre .arg-block { border-left-color: #c0392b; }
+
+        /* --- FOOTER --- */
+        footer { background: #222; color: #bbb; text-align: center; padding: 40px 20px; font-size: 0.9rem; }
+        .disclaimer { font-style: italic; opacity: 0.6; margin-bottom: 15px; }
+
+        /* --- VERSION MOBILE --- */
+        @media screen and (max-width: 768px) {
+            h1 { font-size: 2rem; }
+            .timeline::after { left: 31px; }
+            .timeline-container { width: 100%; padding-left: 70px; padding-right: 25px; }
+            .timeline-container::after { left: 20px; }
+            .right { left: 0%; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .content-wrapper { padding: 20px; width: 90%; }
+            .comparison-table { display: block; overflow-x: auto; white-space: nowrap; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <nav>
+        <div class="logo">SOCIO-CONTROVERSE</div>
+        <ul>
+            <li><a href="#presentation">Présentation</a></li>
+            <li><a href="#comparaison">Monde</a></li>
+            <li><a href="#frise">Frise</a></li>
+            <li><a href="#acteurs">Acteurs</a></li>
+            <li><a href="#arguments">Arguments</a></li>
+            <li><a href="#biblio">Sources</a></li>
+        </ul>
+    </nav>
+</header>
+
+<div id="hero-header" class="parallax-section">
+    <h1>La Controverse du Rythme Scolaire</h1>
+</div>
+
+<div id="section-presentation" class="parallax-section">
+    <span id="presentation" class="anchor"></span>
+    <div class="content-wrapper">
+        <h2>Présentation de la controverse</h2>
+
+        <p><strong>Le rythme scolaire en France est une question qui suscite de nombreux débats.</strong></p>
+        <p>Il désigne l'organisation du temps d'apprentissage des élèves : horaires quotidiens, nombre de jours de classe par semaine, répartition des vacances et place des devoirs. Actuellement, les journées sont longues (souvent 6 à 7 heures), concentrées sur 4 ou 4,5 jours. Cette organisation est critiquée car jugée fatigante et peu efficace.</p>
+
+        <h3>Les Enjeux</h3>
+        <ul class="enjeux-list">
+            <li><strong>Pédagogique et Social :</strong> Fatigue des élèves, manque de concentration, inégalités sociales accentuées par les devoirs.</li>
+            <li><strong>Économique :</strong> Coûts pour les collectivités (activités périscolaires), impact sur le tourisme et l'organisation du travail des parents.</li>
+            <li><strong>Écologique :</strong> La semaine de 4 jours réduit les trajets mais l'allongement des journées augmente la consommation énergétique.</li>
+            <li><strong>Éthique :</strong> Droit au repos de l'enfant et équité nationale (disparité entre communes à 4 jours et 4,5 jours).</li>
+        </ul>
+    </div>
+</div>
+
+<div id="section-comparaison" class="parallax-section">
+    <span id="comparaison" class="anchor"></span>
+    <div class="content-wrapper">
+        <h2>Comparaison Internationale</h2>
+
+        <p>Les comparaisons montrent que des systèmes plus souples obtiennent souvent de meilleures performances.</p>
+
+        <div class="table-responsive">
+            <table class="comparison-table">
+                <thead>
+                    <tr>
+                        <th>Pays</th>
+                        <th>Organisation des journées</th>
+                        <th>Place des devoirs</th>
+                        <th>Particularités</th>
+                        <th>Résultats scolaires</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td><strong>France</strong></td>
+                        <td>Journées longues (6-7h), 4 ou 4,5 jours</td>
+                        <td>Devoirs fréquents</td>
+                        <td>Vacances nombreuses mais courtes</td>
+                        <td>Moyens, inégalités</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Finlande</strong></td>
+                        <td>Journées courtes (4-5h), 5 jours</td>
+                        <td>Très peu de devoirs</td>
+                        <td>Autonomie, accent sur le bien-être</td>
+                        <td>Excellents, faible décrochage</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Allemagne</strong></td>
+                        <td>Matinées scolaires (tradition)</td>
+                        <td>Devoirs modérés</td>
+                        <td>Gestion par les Länder</td>
+                        <td>Supérieurs à la France</td>
+                    </tr>
+                    <tr>
+                        <td><strong>Espagne</strong></td>
+                        <td>Journées courtes, longue pause</td>
+                        <td>Variables</td>
+                        <td>Autonomie régionale</td>
+                        <td>Souvent meilleurs</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+</div>
+
+<div id="section-frise" class="parallax-section">
+    <span id="frise" class="anchor"></span>
+    <div class="content-wrapper">
+        <h2 style="text-align:center; border:none;">Évolution du Système Scolaire</h2>
+
+        <div class="timeline">
+            <div class="timeline-container left">
+                <div class="timeline-card">
+                    <div class="date-badge">1870 - 1914</div>
+                    <h3>École Républicaine</h3>
+                    <p><strong>1881-1882 Loi Ferry :</strong> École gratuite, laïque et obligatoire (6-13 ans).<br>
+                    <strong>1886 Loi Goblet :</strong> Laïcisation du personnel.</p>
+                </div>
+            </div>
+
+            <div class="timeline-container right">
+                <div class="timeline-card">
+                    <div class="date-badge">1914 - 1959</div>
+                    <h3>Modernisation</h3>
+                    <p><strong>1936 Loi Jean Zay :</strong> Obligation scolaire jusqu'à 14 ans, développement des écoles techniques.</p>
+                </div>
+            </div>
+
+            <div class="timeline-container left">
+                <div class="timeline-card">
+                    <div class="date-badge">1959 - 1980</div>
+                    <h3>Massification</h3>
+                    <p><strong>1959 Réforme Berthoin :</strong> Scolarité jusqu'à 16 ans.<br>
+                    <strong>1975 Réforme Haby :</strong> Création du collège unique et généralisation de la mixité.</p>
+                </div>
+            </div>
+
+            <div class="timeline-container right">
+                <div class="timeline-card">
+                    <div class="date-badge">1980 - 2000</div>
+                    <h3>Démocratisation</h3>
+                    <p><strong>1989 Loi Jospin :</strong> L'élève au centre, objectif 80% au bac, développement lycées pros.</p>
+                </div>
+            </div>
+
+            <div class="timeline-container left">
+                <div class="timeline-card">
+                    <div class="date-badge">2000 - 2020</div>
+                    <h3>Réformes Structurelles</h3>
+                    <p><strong>2005 :</strong> Socle commun.<br>
+                    <strong>2013 Loi Peillon :</strong> Refondation (4,5 jours).<br>
+                    <strong>2016 :</strong> Réforme du collège.<br>
+                    <strong>2019 Loi Blanquer :</strong> Instruction dès 3 ans, réforme du Bac.</p>
+                </div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<div id="section-acteurs" class="parallax-section">
+    <span id="acteurs" class="anchor"></span>
+    <div class="content-wrapper">
+        <h2>Cartographie des Acteurs</h2>
+
+        <div class="grid-2">
+            <div class="card">
+                <h3>Enseignants & Syndicats</h3>
+                <p><strong>Avis partagé :</strong> Certains jugent que le rythme actuel épuise les élèves et veulent mieux répartir les heures. D'autres (opposés) craignent une surcharge de travail et des réformes mal structurées sans moyens supplémentaires.</p>
+            </div>
+            <div class="card">
+                <h3>Parents d'élèves (FCPE...)</h3>
+                <p><strong>Pour :</strong> Souhaitent le bien-être de l'enfant et moins de devoirs.<br><strong>Contre :</strong> Préoccupés par l'organisation familiale (garde le mercredi) et redoutent l'instabilité des horaires.</p>
+            </div>
+            <div class="card">
+                <h3>Collectivités Locales</h3>
+                <p><strong>Pour :</strong> Lien renforcé entre école et vie locale (périscolaire).<br><strong>Contre :</strong> Difficultés financières (coûts des activités, transports) et logistiques, surtout en zone rurale.</p>
+            </div>
+            <div class="card">
+                <h3>Experts & Culture</h3>
+                <p><strong>Chronobiologistes :</strong> Favorables à une réorganisation basée sur les rythmes biologiques.<br><strong>Associations :</strong> Favorisent le développement global (sport, art) via les activités périscolaires.</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div id="section-arguments" class="parallax-section">
+    <span id="arguments" class="anchor"></span>
+    <div class="content-wrapper">
+        <h2>Arguments de la Controverse</h2>
+
+        <div class="grid-2">
+
+            <div class="card arg-pour">
+                <h3>Arguments FAVORABLES (Changement)</h3>
+                <div class="arg-container">
+                    <div class="arg-block">
+                        <h4><span class="icon">🎓</span>Réussite académique</h4>
+                        <ul>
+                            <li>Concentration optimale le matin.</li>
+                            <li>Éviter la lassitude des journées 8h-18h.</li>
+                            <li>Meilleure distribution pour la rétention.</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">❤️</span>Santé et Bien-être</h4>
+                        <ul>
+                            <li>Réduction du stress et de l'épuisement.</li>
+                            <li>Respect du sommeil (ados).</li>
+                            <li>Prévention du décrochage scolaire.</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">🚀</span>Motivation & Implication</h4>
+                        <ul>
+                            <li>Plus de pauses et de respiration.</li>
+                            <li>Valorisation de la créativité et du sport.</li>
+                            <li>Parcours éducatifs personnalisés.</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">👩‍🏫</span>Enseignants</h4>
+                        <ul>
+                            <li>Moins de fatigue et de dispersion.</li>
+                            <li>Plus de continuité dans l'enseignement.</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">🌍</span>Société</h4>
+                        <ul>
+                            <li>Adaptation aux rythmes familiaux.</li>
+                            <li>Projets concrets (extérieur, stages).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card arg-contre">
+                <h3>Arguments OPPOSÉS (Contre le changement)</h3>
+                <div class="arg-container">
+                    <div class="arg-block">
+                        <h4><span class="icon">⚓</span>Besoin de stabilité</h4>
+                        <ul>
+                            <li>Repères fixes nécessaires pour l'organisation.</li>
+                            <li>Les changements fréquents créent confusion et stress.</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">🏗️</span>Surcharge organisationnelle</h4>
+                        <ul>
+                            <li>Logistique lourde (transports, cantine, animateurs).</li>
+                            <li>Coûts trop élevés pour les petites communes rurales.</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">🏠</span>Contraintes familiales</h4>
+                        <ul>
+                            <li>Incompatible avec les horaires de travail des parents.</li>
+                            <li>Problème de garde pour les journées raccourcies.</li>
+                            <li>Risque de report des devoirs à la maison.</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">📉</span>Fragilisation des apprentissages</h4>
+                        <ul>
+                            <li>Risque de casser la continuité pédagogique.</li>
+                            <li>Séances trop courtes pour les matières complexes (maths/sciences).</li>
+                        </ul>
+                    </div>
+                    <div class="arg-block">
+                        <h4><span class="icon">💭</span>Vision trop théorique</h4>
+                        <ul>
+                            <li>Chronobiologie difficile à appliquer concrètement.</li>
+                            <li>Décalage de toute la journée (fin des cours plus tardive).</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<div id="section-biblio" class="parallax-section">
+    <span id="biblio" class="anchor"></span>
+    <div class="content-wrapper">
+        <h2>Sources & Références Universitaires</h2>
+        <p>Les données présentées s'appuient sur des travaux de recherche et des rapports officiels récents (2021-2024) :</p>
+        
+        <div class="arg-container">
+            <div class="arg-block" style="border-left-color: var(--secondary-color);">
+                <h4><span class="icon">📖</span>Recherches Académiques</h4>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li><strong>Leteurtre, M. & Gevrey, Y. (2024).</strong> <em>Impact des rythmes scolaires sur le bien-être et le sommeil des enfants.</em> Revue Française de Pédagogie.</li>
+                    <li><strong>OCDE (2023).</strong> <em>Regards sur l'éducation 2023 : Les indicateurs de l'OCDE.</em> Éditions OCDE. (Source pour les comparaisons internationales).</li>
+                </ul>
+            </div>
+
+            <div class="arg-block" style="border-left-color: var(--secondary-color);">
+                <h4><span class="icon">🏛️</span>Rapports de Politiques Publiques</h4>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li><strong>Cour des Comptes (2021).</strong> <em>L'organisation du temps scolaire dans les écoles primaires.</em> Rapport public thématique.</li>
+                    <li><strong>Inspection Générale (IGÉSR) (2022).</strong> <em>Bilan de l'organisation du temps scolaire à l'école primaire.</em> Rapport au Ministre.</li>
+                </ul>
+            </div>
+
+            <div class="arg-block" style="border-left-color: var(--secondary-color);">
+                <h4><span class="icon">🎓</span>Sociologie de l'Éducation</h4>
+                <ul style="list-style: none; padding-left: 0;">
+                    <li><strong>Duru-Bellat, M. (2023).</strong> <em>La méritocratie scolaire à l'épreuve des inégalités de temps.</em> Seuil.</li>
+                    <li><strong>Cousin, O. (2021).</strong> <em>Les mairies face à l'école : Gouvernance locale et périscolaire.</em> Presse Universitaire de Rennes.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<footer>
+    <div class="disclaimer">Site réalisé dans un cadre pédagogique - Analyse de controverse sociologique.</div>
+    <p>© 2025 – Université de Montpellier / IUT Sète</p>
+</footer>
+
+</body>
+</html>
